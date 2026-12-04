@@ -1,3 +1,5 @@
+#include <iostream>
+#include <string>
 #include "../robot.hpp"
 #include "robot_web.hpp"
 using namespace std;
@@ -13,25 +15,30 @@ int main() {
 
     string command;
     while (ui.readCommand(command)) {
-        if (command == "w") {
-            // >>> 여기부터 작성
-            // 위로 한 칸 이동한다.
-            // <<< 여기까지 작성
+        if (command == "d") {
+            robot.moveOneStep(0, 1);
         } else if (command == "a") {
-            robot.moveOneStep(0, -1);
-        } else if (command == "s") {
-            robot.moveOneStep(1, 0);
-        } else if (command == "d") {
             // >>> 여기부터 작성
-            // 오른쪽으로 한 칸 이동한다.
+            // 왼쪽 버튼을 눌렀을 때 왼쪽으로 한 칸
+            // <<< 여기까지 작성
+        } else if (command == "w") {
+            // >>> 여기부터 작성
+            // 위쪽 버튼을 눌렀을 때 위로 한 칸
+            // <<< 여기까지 작성
+        } else if (command == "s") {
+            // >>> 여기부터 작성
+            // 아래쪽 버튼을 눌렀을 때 아래로 한 칸
             // <<< 여기까지 작성
         } else if (command == "reset") {
             robot = Robot{};
         }
 
+        if (command != "state") {
+            cout << command << " 입력 | C++ 위치 "
+                 << robot.getRow() << "행 " << robot.getColumn() << "열" << endl;
+        }
         // >>> 여기부터 작성
-        // 로봇의 현재 행과 열을 화면에 보낸다.
-        ui.showPosition(3, 8);
+        ui.showPosition(robot.getRow(), robot.getColumn());
         // <<< 여기까지 작성
     }
     return 0;

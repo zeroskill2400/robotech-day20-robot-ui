@@ -6,8 +6,7 @@
 #include <termios.h>
 #include <unistd.h>
 
-constexpr int ROBOT_ROWS = 7;
-constexpr int ROBOT_COLS = 17;
+#include "../robot.hpp"
 
 class RobotTerminal {
     termios saved{};
