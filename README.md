@@ -4,10 +4,10 @@ Ubuntu에서 기존 수업에 쓰던 Git, g++와 웹 브라우저를 사용한�
 
 ## 수업 저장소 받기
 
-`day20-robot-ui.bundle`을 내려받은 폴더에서 실행한다.
+Ubuntu 터미널에서 실행한다.
 
 ```sh
-git clone -b main day20-robot-ui.bundle robot-ui
+git clone https://github.com/zeroskill2400/robotech-day20-robot-ui.git robot-ui
 cd robot-ui
 ```
 
